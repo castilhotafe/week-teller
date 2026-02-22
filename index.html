@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tafe Week Tracker</title>
+</head>
+<body>
+<h1 id="week"></h1>
+<script>
+    const startDate = new Date("2026-02-02");
+    const today = new Date();
+
+    const diffTime = today - startDate;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const currentWeek = Math.floor(diffDays / 7) + 1;
+
+    // Calculate next week's start date (always Monday)
+    const nextWeekStart = new Date(startDate);
+    nextWeekStart.setDate(startDate.getDate() + (currentWeek * 7));
+
+    const formattedDate = nextWeekStart.toLocaleDateString('en-AU', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    document.getElementById("week").innerText =
+        `You are in week ${currentWeek}. Week ${currentWeek + 1} starts on ${formattedDate}.`;
+</script>
+</body>
+</html>
